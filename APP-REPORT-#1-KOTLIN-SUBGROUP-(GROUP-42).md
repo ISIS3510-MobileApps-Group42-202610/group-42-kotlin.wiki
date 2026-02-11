@@ -38,7 +38,6 @@ The platform follows a layered architectural model, ensuring separation of conce
 | **DevOps**       | Docker containers, CI/CD pipelines, cloud infrastructure |
 | **Testing**      | Unit, integration, and e2e frameworks         |
 
-*Replace and extend these items according to the project’s actual implementation.*
 
 ---
 
