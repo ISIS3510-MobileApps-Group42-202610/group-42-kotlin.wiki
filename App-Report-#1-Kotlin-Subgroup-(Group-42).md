@@ -1,18 +1,23 @@
 # Project Overview
 
+## Abstract
+
+This report presents a structured architectural analysis of the **NextCloud Android Client**, this is an open-source Android application designed to interface that allows mobile devices to connect to a NextCloud Server Instance. The study evaluates the client-side architecture, the persistence mechanism and background processing models.
+
+The objetive is to evaluate how architectural decisions support scalability, maintainability, modularity, and long-term sustainability in an open-source ecosystem.
+
 ## Introduction
 
-The selected application for this report is the **Nextcloud Android Client**, an open-source Android application that allows mobile devices to connect to a Nextcloud server instance.
+The Nextcloud client for Android lets you securely access, sync, and share files, photos, and documents from your self-hosted server, offering an open-source alternative to platforms like Google Drive or Dropbox. Available on Google Play and F-Droid.
 
-Nextcloud is an open-source cloud platform that provides file storage, synchronization, and collaboration services. The Android client acts as a mobile interface to access and manage files stored on a remote Nextcloud server.
-
-This documentation analyzes the mobile application according to the requirements established in App Report #1, focusing on its architecture, repository structure, and business-related insights.
+NextCloud operates under an open-source licensing model, prioritizing transparency, data ownership and extensibility. From this research, this application is interesting because is fully open-source, supports a lot of installations and demosnstrates mature Android architectural practices that we could use in the development of the application.
 
 ---
 
 ## Objectives
 
 *   Build a stable and efficient system supporting clothing exchange and donation workflows.
+*   Identify the architectural layers implemented in the client.
 *   Guarantee readability, traceability, and maintainability across all modules.
 *   Strengthen collaboration by enforcing standardized practices and clear documentation.
 *   Provide reliable environments for development, testing, staging, and production deployments.
@@ -41,10 +46,11 @@ The mobile app itself is free and does not monetize through ads or in-app purcha
 - Community-driven with active contributors and frequent updates
 
 ## Why This App Is Interesting
-- Fully open-source and transparent architecture  
 - Large, mature codebase suitable for academic analysis  
 - Complex Android features (permissions, media sync, background services)  
 - Strong modularity: core app + test modules + scanners + providers
+
+
 ## Architecture
 
 ### High-Level Architecture
@@ -123,6 +129,41 @@ Room abstracts SQLite and provides:
 
 ---
 
+## Architectural Patterns and Design Principles
+
+Nextcloud's Android client follows a layered architectural model influenced by **MVVM (Model-View-ViewModel)** and **Clean Architecture**.
+
+### MVVM Characteristics
+
+- The Activity and the Fragment are responsible for rendering the user interface and managing user interactions, respectively.
+
+- The View Model manages the user interface state and lifecycle-oriented logic.
+
+- The repository abstracts the network and data source.
+
+This separation:
+
+- Reduces the connection between the user interface and business logic.
+
+- Improves the testability of unit tests.
+
+- Facilitates long-term maintenance.
+
+### Clean Architecture Metrics
+
+While this repository is not strictly implemented according to the Clean Architecture project, it incorporates the following:
+
+- Clear separation between the presentation layer and the data layer.
+
+- Encapsulates network logic within the client abstraction layer.
+
+- Achieves persistence isolation through Rooms.
+
+This layered approach facilitates scalable and controlled codebase development.
+
+
+---
+
 ## Technology Stack
 
 The Nextcloud Android Client uses the following technologies:
@@ -141,13 +182,6 @@ The Nextcloud Android Client uses the following technologies:
 ---
 
 ## Repository Structure
-
-
-
-
-
-
-
 
 ### Description of Core Directories
 
@@ -374,6 +408,37 @@ Helps Nextcloud prioritize development efforts (e.g., auto-upload usage indicate
 - Request review from team members before merging.
 
 
+---
+
+## Scalability and Performance Considerations
+
+### Offline-First Strategy
+
+By caching metadata using Room:
+
+- The app reduces dependency on network availability.
+- Improves perceived responsiveness.
+- Enables file browsing in offline mode.
+
+### Background Synchronization
+
+Using WorkManager ensures:
+
+- Scheduled synchronization.
+- Automatic retries.
+- Battery-aware execution.
+
+This improves reliability under unstable network conditions.
+
+### Distributed Scalability
+
+Because each mobile client connects to independent server instances:
+
+- Scalability is horizontally distributed.
+- Enterprise clients can scale backend infrastructure independently.
+- The mobile client does not become a central bottleneck.
+
+---
 
 
 # Code important part (MANIFEST OF USAGE):
