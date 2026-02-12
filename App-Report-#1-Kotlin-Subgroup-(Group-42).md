@@ -2,9 +2,11 @@
 
 ## Introduction
 
-This project establishes a comprehensive, scalable, and structured solution intended to support a university-level clothing reuse ecosystem. It prioritizes modularity, clarity, and long-term maintainability while aligning with industry-recognized software engineering practices.
+The selected application for this report is the **Nextcloud Android Client**, an open-source Android application that allows mobile devices to connect to a Nextcloud server instance.
 
-This documentation functions as the central reference for all contributors and maintainers, detailing the project’s goals, architecture, workflows, and operational guidelines.
+Nextcloud is an open-source cloud platform that provides file storage, synchronization, and collaboration services. The Android client acts as a mobile interface to access and manage files stored on a remote Nextcloud server.
+
+This documentation analyzes the mobile application according to the requirements established in App Report #1, focusing on its architecture, repository structure, and business-related insights.
 
 ---
 
@@ -43,28 +45,98 @@ The mobile app itself is free and does not monetize through ads or in-app purcha
 - Large, mature codebase suitable for academic analysis  
 - Complex Android features (permissions, media sync, background services)  
 - Strong modularity: core app + test modules + scanners + providers
-
 ## Architecture
 
 ### High-Level Architecture
 
-The platform follows a layered architectural model, ensuring separation of concerns and consistent abstractions across the system:
+The Nextcloud Android Client follows a client-server architecture with clear separation of responsibilities on the client side.
 
-*   **Presentation Layer:** Frontend interface, API gateways, user-facing endpoints.
-*   **Application Layer:** Use case management, interaction flows, orchestration logic.
-*   **Domain Layer:** Core business models, rules, and domain services defining system behavior.
-*   **Infrastructure Layer:** Database access, external integrations, messaging layers, authentication services.
+The Android application is responsible for:
 
-### Technology Stack
+- User interaction (UI)
+- Local persistence
+- Background synchronization
+- Communication with a remote Nextcloud server
 
-| Layer            | Technologies                                  |
-| :--------------- | :-------------------------------------------- |
-| **Frontend**     | React, Vue, or similar SPA framework          |
-| **Backend**      | Node.js + Express, FastAPI, or equivalent service layer |
-| **Database**     | PostgreSQL / MongoDB depending on the data model |
-| **DevOps**       | Docker containers, CI/CD pipelines, cloud infrastructure |
-| **Testing**      | Unit, integration, and e2e frameworks         |
+The server-side logic is not implemented in this repository. Instead, the application communicates with an external **Nextcloud Server instance**.
 
+---
+
+### Client-Side Layers
+
+#### UI Layer
+- Activities
+- Fragments
+- XML layouts
+- View binding
+
+Responsible for rendering and handling user interaction.
+
+---
+
+#### ViewModel Layer
+- Manages UI state
+- Coordinates business logic
+- Interacts with repositories
+
+---
+
+#### Repository Layer
+
+The repository layer abstracts data sources and server communication.
+
+##### `ClientRepository.kt`
+
+This interface provides instances of:
+
+- `NextcloudClient`
+- `OwnCloudClient`
+
+This confirms that:
+
+- The application communicates with a remote Nextcloud server.
+- It maintains compatibility with ownCloud servers.
+- Server communication is abstracted and centralized.
+
+`ClientRepository.kt` handles backend communication logic.
+
+---
+
+#### Local Persistence Layer
+
+##### `NextcloudDatabase.kt`
+
+This file defines the local database of the application.
+
+Key characteristics:
+
+- Uses **Room**, Google's recommended database abstraction layer.
+- Stores file metadata and cached server data.
+- Enables offline access.
+- Improves UI responsiveness.
+
+Room abstracts SQLite and provides:
+
+- Entity definitions
+- DAO interfaces
+- Database configuration.
+
+---
+
+## Technology Stack
+
+The Nextcloud Android Client uses the following technologies:
+
+- Kotlin (primary language)
+- Java (legacy components)
+- XML (UI layouts)
+- Room (local database persistence)
+- WebDAV protocol (server communication)
+- HTTPS secure connections
+- AIDL (SSO communication)
+- WorkManager (background synchronization)
+- Gradle Kotlin DSL (build system)
+- Fastlane (Play Store deployment)
 
 ---
 
@@ -212,13 +284,18 @@ The Nextcloud Android Client repository uses the following languages:
 - **Java** (~20%)
 - **XML** (~8%)
 - **Miscellaneous build/config files** (~2%)
+## Repository Statistics (GitHub)
 
-## Repository Statistics
-- **Commits:** ~9,000+
-- **Contributors:** 250+
-- **Forks:** 1,200+
-- **Stars:** 4,000+
-- **Releases:** Frequent monthly releases
+- 5.1k stars
+- 1.9k forks
+- 187 watching
+- 312 branches
+- 1901 tags
+- 29,780 commits
+- 275 releases
+- Latest release: 3.35.2
+
+
 
 ## Lines of Code (LoC)
 The project contains approximately:
@@ -234,8 +311,6 @@ The repository is divided into:
 - `appscan/` – module for scanning and analyzing files
 - `nextcloud-commons/` – shared libraries across modules
 - `manifests/` – multiple manifests for test/debug/release
-
-
 
 # Business Questions
 
