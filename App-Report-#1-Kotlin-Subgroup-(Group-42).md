@@ -14,14 +14,15 @@ The Nextcloud client for Android lets you securely access, sync, and share files
 NextCloud operates under an open-source licensing model, prioritizing transparency, data ownership and extensibility. From this research, this application is interesting because is fully open-source, supports a lot of installations and demosnstrates mature Android architectural practices that we could use in the development of the application.
 
 ---
-
 ## Objectives
 
-*   Build a stable and efficient system supporting clothing exchange and donation workflows.
-*   Identify the architectural layers implemented in the client.
-*   Guarantee readability, traceability, and maintainability across all modules.
-*   Strengthen collaboration by enforcing standardized practices and clear documentation.
-*   Provide reliable environments for development, testing, staging, and production deployments.
+The objectives of this architectural analysis are:
+
+- Identify and describe the architectural layers implemented in the Nextcloud Android Client.
+- Analyze how the client communicates with remote Nextcloud server instances.
+- Examine the local persistence strategy used for offline capabilities.
+- Evaluate how architectural decisions support scalability, maintainability, and modularity.
+- Understand how background processing and synchronization are handled on Android.
 
 ---
 # App Description
@@ -181,16 +182,45 @@ The Nextcloud Android Client uses the following technologies:
 - Fastlane (Play Store deployment)
 
 ---
-
 ## Repository Structure
 
-### Description of Core Directories
+The Nextcloud Android repository is organized into multiple modules and source sets that support different build variants and distribution targets.
 
-*   **`/src/domain`:** Primary domain entities, value objects, and core business abstractions.
-*   **`/src/application`:** Use case logic, application flows, and orchestration mechanisms.
-*   **`/src/infrastructure`:** Database operations, adapters, external service clients, and messaging.
-*   **`/src/presentation`:** Controllers, API route handlers, and public-facing endpoints.
-*   **`/tests`:** Organized to validate the system at unit, integration, and end-to-end levels.
+### Root-Level Directories
+
+- `app/` – Main Android application module.
+- `appscan/` – Separate module responsible for file scanning functionality.
+- `doc/` – Documentation resources.
+- `drawable_resources/` – Shared icon and drawable assets.
+- `fastlane/` – Play Store and deployment automation scripts.
+- `gradle/` – Gradle wrapper and build configuration.
+- `scripts/` – Auxiliary automation scripts.
+- `user_manual/` – End-user documentation.
+- `LICENSES/` – License declarations and compliance information.
+
+---
+
+### Application Module Structure (`app/`)
+
+Inside the `app` module:
+
+- `src/main/` – Production source code and resources.
+- `src/androidTest/` – Instrumentation tests.
+- `src/test/` – Unit tests.
+- `src/debug/` – Debug-specific configurations.
+- `src/release/` – Release-specific configurations.
+- `src/gplay/` – Google Play specific configuration.
+- `src/huawei/` – Huawei store specific configuration.
+- `src/qa/` – Quality assurance builds.
+- `src/versionDev/` – Development version configurations.
+- `schemas/` – Database schema definitions (Room).
+
+This structure demonstrates:
+
+- Multi-variant build support.
+- Separation between test and production code.
+- Environment-specific configurations.
+- Store-specific distribution strategies.
 
 ---
 
