@@ -504,6 +504,43 @@ Displays the `com.nextcloud.test` package containing:
 
 This allows contributors to visually connect manifest declarations to actual code files.
 
+## 4. Application Usage
+
+<p align="center">
+  <img width="285" height="447" alt="Register screen" src="https://github.com/user-attachments/assets/4fe33889-91b9-4cb1-844e-85925981169a" />
+  <img width="287" height="447" alt="Login screen" src="https://github.com/user-attachments/assets/cb47aa0d-af5b-468b-8497-1060aa11a502" />
+</p>
+
+In these images we can see the registration and login screens of the application. These pages are essential because they provide users with secure access to the platform and the services it offers.
+
+In the first image (left), the registration page allows users to create an account by entering their email address and accepting the terms and conditions of the Nextcloud app. This step ensures proper authentication and account setup.
+
+In the second image (right), the login screen requires users to enter an HTTPS server address. This address corresponds to the specific Nextcloud server where the user's data is hosted. This reflects Nextcloud's decentralized architecture, as users connect to their own server instance rather than a centralized system.
+
+<p align="center">
+  <img width="286" height="185" alt="image" src="https://github.com/user-attachments/assets/08202401-fa87-419e-a46c-2c527f6a2893" />
+</p>
+
+The image shows a system permissions screen on an Android device related to file access; This setting gives NextCloud permission to read, modify, and delete files across your device, including files stored on shared storage.
+
+<p align="center">
+  <img width="270" height="556" alt="image" src="https://github.com/user-attachments/assets/a9612eee-2e46-4fe0-bd7d-c6fb7583028f" />
+</p>
+
+The image shows the main interface of the cloud storage application "The Good Cloud". At the top there is a search bar and in the middle there is a welcome message informing users that they can enjoy a 180-day free trial. Users are informed that after the trial period ends, they will need to upgrade to a subscription to continue using the service. Otherwise, the account will be closed and the data will be permanently deleted. This message reflects the platform's freemium business model.
+
+At the bottom of the screen there is a navigation bar for quick access to various sections: "All files", "Favorites" and "Multimedia". There is also a "+" button to upload or create new files or folders.
+
+<p align="center">
+  <img width="267" height="546" alt="image" src="https://github.com/user-attachments/assets/30b36e28-77b2-455a-b1d5-32426926d24b" />
+</p>
+
+The image illustrates the side menu of the TheGood.Cloud mobile application. This menu facilitates access to the main sections of the platform in a structured way.
+
+At the top, the app's logo and name are displayed, along with quick access icons that lead to additional features like Talk, Notations, and more. These shortcuts suggest that collaboration and productivity tools should be part of the cloud platform. The menu has multiple navigation options: All Files, Personal File Favorites, Shared Activity, Media, Uploads, and Offline Availability. This designates a well-defined information architecture that classifies files by ownership, shared status, and usage.
+
+At the bottom, you can access additional sections related to the system, such as "Privacy Policy", "Service Status" and "Support and FAQs". A storage usage indicator is also present, which provides information about account limitations. This element increases the freemium nature of the platform by displaying the storage capacity directly in the interface.
+
 ---
 
 
