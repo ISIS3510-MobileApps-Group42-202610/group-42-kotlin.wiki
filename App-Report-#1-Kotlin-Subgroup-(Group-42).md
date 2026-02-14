@@ -262,8 +262,7 @@ npm install
 
 
 
-# Environment configuration (FALTA)
-
+# Environment configuration
 
 
 # Running the project
@@ -368,14 +367,6 @@ The project contains approximately:
 - **20k+ XML lines**
 - **5k+ Gradle scripts and configuration files**
 
-## Structure of the Repo
-The repository is divided into:
-- `app/` – main Android client
-- `app/src/main/` – core logic, UI, controllers
-- `app/src/androidTest/` – UI and instrumentation tests
-- `appscan/` – module for scanning and analyzing files
-- `nextcloud-commons/` – shared libraries across modules
-- `manifests/` – multiple manifests for test/debug/release
 
 # Business Questions
 
